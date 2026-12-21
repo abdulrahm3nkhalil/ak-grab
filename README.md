@@ -1,19 +1,32 @@
 # AK Grab
 
-Android downloader: paste any link (video, audio, files), it downloads on the phone.
+تطبيق أندرويد ينزّل أي لينك (فيديو، صوت، ملفات) على الموبايل.
 
-- The engine runs inside the app (yt-dlp + ffmpeg bundled), no server, no subscription.
-- Files land in `Download/AK Grab`.
-- Distributed as a signed APK on this repo's releases, not on Google Play.
+- المحرّك جوّه التطبيق نفسه (yt-dlp + ffmpeg)، مفيش سيرفر ولا اشتراك.
+- الملفات بتتحفظ في `Download/AK Grab`.
+- التوزيع APK موقّع على Releases هنا، مش على Google Play.
 
-## Install
-Download the APK from Releases, allow "install from unknown sources" when Android asks, then install.
-New versions install over the old one (same signing key).
+## التثبيت
+نزّل الـAPK من صفحة Releases، واسمح بـ"تثبيت من مصادر غير معروفة" لما أندرويد يطلب، وبعدها ثبّت.
+النسخ الجديدة بتتثبّت فوق القديمة (نفس مفتاح التوقيع).
 
-## Sign in (optional)
-Instagram and private YouTube links need a one-time sign-in: open the app, tap the account button,
-sign in, tap DONE. The cookies stay on the phone.
+## اللي بيعمله
+- **شير من أي تطبيق:** من يوتيوب/تيك توك/انستجرام دوس Share واختار AK Grab، وينزّل على طول.
+- **تحميل في الخلفية:** إشعار تقدّم في شريط الإشعارات، التحميل بيكمّل لو خرجت من التطبيق.
+- **صيغ:** فيديو Best/1080/720/480، أو صوت MP3 بجودة 320/192/128، أو M4A.
+- **بلاي ليست:** لينك فيه `list=` بيتعرّف عليه لوحده، وتقدر تنزّل القائمة كلها مرقّمة.
+- **يوتيوب:** PO token (BotGuard جوّه WebView) وترتيب محاولات (android_vr ثم web+token ثم ios ثم tv).
+- **لوج:** كل محاولة مكتوبة، مع Verbose و"Copy log" لو حصلت مشكلة.
+- **تحديث المحرّك:** يحدّث نفسه في الخلفية مرة كل 24 ساعة، وفيه زرار تحديث يدوي.
 
-## Credits
-- youtubedl-android (GPL-3.0) - yt-dlp, python and ffmpeg on Android.
-- YTDLnis (GPL-3.0) - the YouTube PO token flow (BotGuard in a WebView) ported in `PoTokenMinter.kt`.
+## تسجيل الدخول (اختياري)
+لينكات إنستجرام أو فيديوهات يوتيوب الخاصة محتاجة تسجيل دخول مرة واحدة: افتح التطبيق، من كارت Accounts
+دوس Sign in، سجّل دخول، وارجع. الكوكيز بتفضل على الموبايل بس.
+
+## المتطلبات
+- أندرويد 7 (API 24) وأحدث.
+- معمارية arm64-v8a.
+
+## الشكر
+- youtubedl-android (GPL-3.0) — yt-dlp وبايثون وffmpeg على أندرويد.
+- YTDLnis (GPL-3.0) — فلو YouTube PO token (BotGuard في WebView) منقول في `PoTokenMinter.kt`.
