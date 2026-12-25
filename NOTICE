@@ -1,0 +1,67 @@
+AK Grab
+Copyright (C) 2026 Abdulrahman Khalil
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full licence text is in the LICENSE file next to this one, and at
+https://www.gnu.org/licenses/gpl-3.0.html
+
+-------------------------------------------------------------------------------
+What this app is built on
+
+AK Grab is a separate application. It embeds or fetches the components below,
+and it reuses the YTDLnis file named in item 2 unchanged. Where a component is
+modified, the modification is noted in the source tree of that component.
+
+1. youtubedl-android - https://github.com/yausername/youtubedl-android - GPL-3.0
+   The Android wrapper that runs yt-dlp, Python and ffmpeg on the device. Its
+   classes are embedded in the APK (com.yausername.youtubedl_android). The
+   packaged runtime builds this app uses are published from
+   https://github.com/JunkFood02/youtubedl-android (GPL-3.0), a packaging fork of
+   the same project. Copyright the youtubedl-android contributors.
+
+2. YTDLnis - https://github.com/deniscerri/ytdlnis - GPL-3.0
+   The YouTube BotGuard PO token page shipped in the APK as
+   assets/po_token.html is YTDLnis's file, byte for byte, and the flow around it
+   follows YTDLnis. Copyright the YTDLnis contributors. YTDLnis ships no NOTICE
+   file of its own; its licence is in its repository.
+
+3. yt-dlp - https://github.com/yt-dlp/yt-dlp - Unlicense
+   The download engine. Not bundled: the app downloads it from yt-dlp's GitHub
+   releases at runtime and keeps it in its own data directory.
+
+4. yt-dlp EJS - https://github.com/yt-dlp/ejs - Unlicense
+   JavaScript support for yt-dlp, run on the bundled QuickJS. Also fetched at
+   runtime rather than bundled.
+
+5. Python 3.12 - https://www.python.org - PSF License
+   Embedded as a native library (libpython.zip.so) by youtubedl-android.
+
+6. ffmpeg 7.1.1 - https://ffmpeg.org - GPL-2.0-or-later
+   Embedded as a native library (libffmpeg.zip.so) by youtubedl-android. This is
+   a GPL build: it includes libx264, libx265 and librav1e. Source and build
+   scripts are at https://ffmpeg.org/download.html and in youtubedl-android's
+   BUILD_FFMPEG.md.
+
+7. QuickJS - https://bellard.org/quickjs/ - MIT
+   Embedded as libqjs.so. Copyright Fabrice Bellard and the QuickJS
+   contributors.
+
+8. AndroidX, Kotlin, kotlinx and Jackson - Apache-2.0
+   As declared by their own artifacts.
+
+-------------------------------------------------------------------------------
+Corresponding source
+
+The app's own source is published at
+https://github.com/abdulrahm3nkhalil/ak-grab-app under GPL-3.0.
+
+If you redistribute this app, GPL-3.0 applies to the whole work: pass on these
+terms, mark your changes, and make the corresponding source available.
