@@ -52,7 +52,7 @@ Private YouTube videos and Instagram links need a signed-in session. Open **Opti
 
 ## How the engine works
 
-The APK ships a Python 3.12 runtime, QuickJS and ffmpeg 7.1.1 as native libraries and drives them from the app. **yt-dlp is not bundled.** On first use the app downloads it from yt-dlp's own GitHub releases (`api.github.com/repos/yt-dlp/yt-dlp/releases/latest`) and refreshes it every 24 hours or when you press update. The JavaScript support package `yt_dlp_ejs`, which runs on the bundled QuickJS, is fetched the same way. YouTube PO tokens come from a BotGuard page in a hidden WebView (`assets/po_token.html`).
+The APK ships a Python 3.12 runtime, QuickJS and ffmpeg 7.1.1 as native libraries and drives them from the app. **yt-dlp is not bundled.** On first use the app downloads it from yt-dlp's own GitHub releases (`api.github.com/repos/yt-dlp/yt-dlp/releases/latest`) and refreshes it every 24 hours or when you press update. The JavaScript support package `yt_dlp_ejs` runs on the bundled QuickJS. YouTube PO tokens come from a BotGuard page in a hidden WebView (`assets/po_token.html`).
 
 That split is deliberate: a new yt-dlp release can fix a broken site without a new APK.
 

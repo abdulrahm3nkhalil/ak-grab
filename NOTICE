@@ -23,9 +23,10 @@ modified, the modification is noted in the source tree of that component.
 1. youtubedl-android - https://github.com/yausername/youtubedl-android - GPL-3.0
    The Android wrapper that runs yt-dlp, Python and ffmpeg on the device. Its
    classes are embedded in the APK (com.yausername.youtubedl_android). The
-   packaged runtime builds this app uses are published from
-   https://github.com/JunkFood02/youtubedl-android (GPL-3.0), a packaging fork of
-   the same project. Copyright the youtubedl-android contributors.
+   packaged runtime payloads this app embeds (Python 3.12, ffmpeg, QuickJS) are
+   published from https://github.com/JunkFood02/youtubedl-android (GPL-3.0), a
+   packaging fork of the same project. Copyright the youtubedl-android
+   contributors.
 
 2. YTDLnis - https://github.com/deniscerri/ytdlnis - GPL-3.0
    The YouTube BotGuard PO token page shipped in the APK as
