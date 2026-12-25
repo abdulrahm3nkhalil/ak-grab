@@ -1,0 +1,168 @@
+@font-face {
+  font-family: "Pixel";
+  src: url("fonts/AKPixel-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixel";
+  src: url("fonts/AKPixel-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0b0e17;
+  --bg2: #141b2d;
+  --line: #1f2a44;
+  --ink: #eef2ff;
+  --dim: #8d99bd;
+  --yellow: #ffd23f;
+  --black: #05070d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  font-family: "Pixel", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  /* the Pixel face is an 8 px/em bitmap font: at 12px (1.5x) its advances round down and the
+     glyphs touch, so 12px carries one extra pixel of tracking and the labels sit at 16px */
+  letter-spacing: 1px;
+  color: var(--ink);
+  -webkit-font-smoothing: none;
+}
+
+body { display: flex; flex-direction: column; justify-content: flex-end; }
+
+.backdrop { flex: 1 1 auto; }
+
+.sheet {
+  background: var(--bg);
+  border-top: 3px solid var(--black);
+  box-shadow: 0 -4px 0 rgba(0, 0, 0, 0.45);
+  padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rise 0.16s steps(3, end) both;
+}
+@keyframes rise { from { transform: translateY(24px); } to { transform: translateY(0); } }
+
+.grab {
+  width: 44px; height: 4px; margin: 0 auto 2px;
+  background: var(--line);
+}
+
+.head { display: flex; align-items: center; gap: 8px; }
+.brand { color: var(--yellow); font-weight: 700; letter-spacing: 2px; }
+.spacer { flex: 1 1 auto; }
+.x {
+  font-family: inherit; font-size: 16px; line-height: 16px;
+  color: var(--ink); background: var(--bg2);
+  border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black);
+  padding: 2px 8px; cursor: pointer;
+  /* measured 26px tall: the close key of the share panel is a tap target too */
+  min-height: 32px; min-width: 32px;
+}
+.x:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+
+.meta { display: flex; gap: 10px; align-items: flex-start; }
+.thumb {
+  width: 96px; height: 54px; flex: 0 0 auto;
+  border: 3px solid var(--black); background: var(--bg2);
+  object-fit: cover; image-rendering: pixelated;
+}
+.meta-text { min-width: 0; }
+.title { font-weight: 700; max-height: 32px; overflow: hidden; }
+.title.linkline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: none; color: var(--dim); font-weight: 400; }
+.host { color: var(--dim); }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; flex: 1 1 auto; max-height: 58vh; -webkit-overflow-scrolling: touch; }
+
+.row {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 10px;
+  align-items: center; text-align: left; width: 100%;
+  background: var(--bg2); border: 3px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black); color: var(--ink);
+  font-family: inherit; font-size: 12px; line-height: 16px;
+  padding: 8px 10px; cursor: pointer;
+}
+.row:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+.row .res { color: var(--yellow); font-weight: 700; font-size: 16px; line-height: 20px; letter-spacing: 2px; }
+.row .size { text-align: right; font-size: 16px; line-height: 20px; letter-spacing: 2px; }
+.row .sub { grid-column: 1 / -1; color: var(--dim); }
+.row.best { border-color: var(--yellow); }
+.row.best .res::before {
+  content: ""; display: inline-block; width: 6px; height: 6px;
+  background: var(--yellow); margin-right: 7px; vertical-align: 1px;
+}
+.row.loading { display: flex; gap: 10px; align-items: center; color: var(--dim); cursor: default; box-shadow: none; }
+
+.spin { width: 12px; height: 12px; background: var(--yellow); animation: blink 0.9s steps(1, end) infinite; }
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.15; } }
+
+.hint { color: var(--dim); }
+.hint.hidden, .hidden { display: none; }
+
+.btn {
+  font-family: inherit; font-size: 12px; line-height: 14px; letter-spacing: 1px; font-weight: 700;
+  color: var(--ink); background: var(--bg2);
+  border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black);
+  padding: 9px; cursor: pointer;
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+.btn.stop { color: var(--yellow); }
+
+/* Video or Audio, then the qualities of that kind. Nothing is chosen for the user. */
+.chips { display: flex; gap: 8px; }
+.chip {
+  flex: 1 1 auto; text-align: center;
+  font-family: inherit; font-size: 12px; line-height: 14px; letter-spacing: 1px; font-weight: 700;
+  color: var(--ink); background: var(--bg2);
+  border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black);
+  padding: 7px 9px; cursor: pointer;
+}
+.chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+.chip.active { background: var(--yellow); color: var(--black); }
+
+/* an engine failure shows a short line and a way to try again, never a stack trace */
+.row.err { color: var(--ink); line-height: 18px; }
+.btn.stop.hidden, .hidden { display: none !important; }
+
+/* rows land one after another, like the app's own list */
+.row { animation: rowIn 0.12s steps(2, end) both; }
+.row:nth-child(2) { animation-delay: 0.02s; }
+.row:nth-child(3) { animation-delay: 0.04s; }
+.row:nth-child(4) { animation-delay: 0.06s; }
+.row:nth-child(5) { animation-delay: 0.08s; }
+.row:nth-child(6) { animation-delay: 0.10s; }
+.row:nth-child(7) { animation-delay: 0.12s; }
+@keyframes rowIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* the chosen row flashes before the panel closes */
+.row.picked { border-color: var(--yellow); animation: pickedFlash 0.18s steps(3, end); }
+@keyframes pickedFlash {
+  0% { background: var(--yellow); }
+  100% { background: var(--bg2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row, .row.picked { animation: none; }
+}
+
+/* the share mark plays by itself: one pixel hopping over the glyph, nothing else moves */
+.share-mark { position: relative; display: inline-block; width: 11px; height: 11px; margin: 0 2px 0 6px; pointer-events: none; }
+.share-mark .glyph { fill: var(--yellow); display: block; }
+.share-mark .hopper {
+  position: absolute; left: 0; top: -5px; width: 3px; height: 3px; background: var(--yellow);
+  animation: hopX 2.6s steps(6, end) infinite alternate, hopY 0.65s steps(2, end) infinite;
+}
+@keyframes hopX { from { left: -2px } to { left: 11px } }
+@keyframes hopY { 0% { transform: translateY(0) } 50% { transform: translateY(-3px) } 100% { transform: translateY(0) } }
+@media (prefers-reduced-motion: reduce) { .share-mark .hopper { animation: none } }

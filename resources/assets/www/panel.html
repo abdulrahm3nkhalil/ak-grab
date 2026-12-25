@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>AK Grab</title>
+<link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="backdrop" id="backdrop"></div>
+
+  <section class="sheet" id="sheet" role="dialog" aria-label="AK Grab share panel">
+    <div class="grab" aria-hidden="true"></div>
+
+    <header class="head">
+      <span class="brand">GRAB</span>
+      <span class="share-mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 8 8" width="11" height="11" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="3"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="3" y="4" width="2" height="4"/><rect x="1" y="6" width="6" height="2"/></svg><span class="hopper"></span></span>
+      <span class="spacer"></span>
+      <button class="x" id="close" aria-label="Close">&times;</button>
+    </header>
+
+    <div class="meta">
+      <img id="thumb" class="thumb hidden" alt="" />
+      <div class="meta-text">
+        <div class="title" id="title">Reading the link...</div>
+        <div class="host" id="host"></div>
+      </div>
+    </div>
+
+    <div class="chips" id="kindChips">
+      <button class="chip active" data-kind="video">VIDEO</button>
+      <button class="chip" data-kind="audio">AUDIO</button>
+    </div>
+
+    <ul class="list" id="list">
+      <li class="row loading"><span class="spin" aria-hidden="true"></span><span>Reading the link...</span></li>
+    </ul>
+
+    <div class="hint" id="hint">Tap a quality to start. It keeps downloading in the background.</div>
+    <button class="btn hidden" id="copylog">COPY LOG</button>
+    <button class="btn hidden" id="best">DOWNLOAD BEST</button>
+    <button class="btn stop hidden" id="retry">TRY AGAIN</button>
+    <button class="btn" id="cancel">CANCEL</button>
+  </section>
+
+  <script src="panel.js"></script>
+</body>
+</html>

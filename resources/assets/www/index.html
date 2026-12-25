@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>AK Grab</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <img id="logo" class="logo" src="logo.svg" alt="AK" />
+    <h1 class="latin">GRAB</h1>
+    <button class="icon-btn" id="aboutBtn" aria-label="About this app"><span class="latin">ABOUT</span></button>
+    <p class="sub caret tagline">Paste a link. Get the file.</p>
+    <p class="top-meta hidden" id="topMeta"><svg class="sprite" viewBox="0 0 8 8" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="4" height="1" fill="currentColor"/><rect x="1" y="2" width="1" height="1" fill="currentColor"/><rect x="3" y="2" width="2" height="1" fill="currentColor"/><rect x="6" y="2" width="1" height="1" fill="currentColor"/><rect x="1" y="3" width="6" height="1" fill="currentColor"/><rect x="1" y="4" width="1" height="1" fill="currentColor"/><rect x="3" y="4" width="2" height="1" fill="currentColor"/><rect x="6" y="4" width="1" height="1" fill="currentColor"/><rect x="2" y="5" width="1" height="1" fill="currentColor"/><rect x="5" y="5" width="1" height="1" fill="currentColor"/><rect x="0" y="6" width="1" height="1" fill="currentColor"/><rect x="3" y="6" width="2" height="1" fill="currentColor"/><rect x="7" y="6" width="1" height="1" fill="currentColor"/></svg><span class="mini-game" id="miniGame" aria-hidden="true"><span class="court-line"></span><span class="paddle p1"></span><span class="ball"></span><span class="paddle p2"></span></span><span class="sub stat hidden" id="dlCount">0 downloads</span><span class="sub byline" id="byline">by Abdulrahman Khalil</span></p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="label"><span>Link</span><span id="siteBadge" class="site-badge hidden"></span></div>
+      <div class="row">
+        <input id="url" class="input latin" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="https://..." />
+        <button class="btn ghost" id="pasteBtn">Paste</button>
+      </div>
+
+
+      <button class="btn primary big" id="go"><span class="go-inner"><svg class="px-icon" viewBox="0 0 8 8" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="2" height="4" fill="currentColor"/><rect x="1" y="4" width="6" height="1" fill="currentColor"/><rect x="2" y="5" width="4" height="1" fill="currentColor"/><rect x="3" y="6" width="2" height="1" fill="currentColor"/></svg><span>DOWNLOAD</span></span></button>
+
+      <button class="options-toggle" id="optionsToggle" aria-expanded="false">
+        <span class="opt-caret" aria-hidden="true">+</span><span>OPTIONS</span>
+      </button>
+      <button class="lib-line" id="libLine">Library</button>
+      <div id="homeRecent" class="home-recent hidden"></div>
+
+      <div id="advPanel" class="adv hidden">
+    <div class="chips opt-tabs" id="optTabs" role="tablist">
+      <button class="chip active" data-tab="download" role="tab">Download</button>
+      <button class="chip" data-tab="accounts" role="tab">Accounts</button>
+      <button class="chip" data-tab="app" role="tab">App</button>
+    </div>
+    <div class="adv-block" id="accountsBlock" data-tab="accounts">
+      <div class="card-head">
+        <span>Accounts</span>
+      </div>
+      <div class="acc-list">
+        <div class="acc-item">
+          <span class="dot" id="dotIg"></span>
+          <span class="acc-meta"><span class="acc-name">Instagram</span><span class="acc-state" id="stIg">Not signed in</span></span>
+          <button class="btn tiny ghost" id="igLogin">Sign in</button>
+        </div>
+        <div class="acc-item">
+          <span class="dot" id="dotYt"></span>
+          <span class="acc-meta"><span class="acc-name">YouTube</span><span class="acc-state" id="stYt">Not signed in</span></span>
+          <button class="btn tiny ghost" id="ytLogin">Sign in</button>
+        </div>
+      </div>
+      <p class="hint">Sign in once for private or restricted links. Cookies stay on the phone.</p>
+      <div class="label mt">Share opens</div>
+      <div class="chips" id="shareChips">
+        <button class="chip active" data-panel="1">Panel</button>
+        <button class="chip" data-panel="0">Full app</button>
+      </div>
+    </div>
+    <div class="adv-block" id="soundBlock" data-tab="app">
+      <div class="card-head"><span>Sound</span></div>
+      <div class="about-rows">
+        <div class="about-row tappable" id="soundRow" role="button" tabindex="0" aria-label="Sound effects">
+          <span class="about-k">Effects</span>
+          <span class="about-v" id="soundState">on</span>
+        </div>
+      </div>
+      <p class="hint" id="soundHint">Short 8-bit effects on every action. No music.</p>
+    </div>
+
+    <div class="adv-block" id="sitesBlock" data-tab="app">
+      <div class="card-head">
+        <span>Supported sites</span>
+        <span class="latin" id="sitesCount">-</span>
+      </div>
+      <p class="hint">Read from the engine on this phone, so it matches the version you actually have.</p>
+      <input class="input" id="sitesSearch" placeholder="Search sites" autocomplete="off" />
+      <ul class="qual-list sites-list" id="sitesList"></ul>
+      <div class="row">
+        <button class="btn tiny ghost" id="sitesRefresh">Refresh list</button>
+      </div>
+    </div>
+
+      <div class="opt-part" data-tab="download">
+      <div class="label mt">Type</div>
+      <div class="chips" id="modeChips">
+        <button class="chip active" data-mode="video">Video</button>
+        <button class="chip" data-mode="audio">Audio</button>
+      </div>
+
+      <div id="qualityWrap">
+        <div class="label mt">Quality</div>
+        <div class="chips" id="qualityChips">
+          <button class="chip active" data-q="0">Auto</button>
+          <button class="chip" data-q="1080">1080</button>
+          <button class="chip" data-q="720">720</button>
+          <button class="chip" data-q="480">480</button>
+        </div>
+      </div>
+
+      <div id="audioWrap" class="hidden">
+        <div class="label mt">Format</div>
+        <div class="chips" id="fmtChips">
+          <button class="chip active" data-fmt="mp3">MP3</button>
+          <button class="chip" data-fmt="m4a">M4A</button>
+        </div>
+        <div id="bitrateWrap">
+          <div class="label mt">Bitrate</div>
+          <div class="chips" id="bitrateChips">
+            <button class="chip" data-b="320">320</button>
+            <button class="chip active" data-b="192">192</button>
+            <button class="chip" data-b="128">128</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="label mt">Network</div>
+      <div class="chips" id="netChips">
+        <button class="chip" id="wifiChip" data-wifi="1">Wi-Fi only</button>
+      </div>
+
+      <button class="options-toggle sub" id="extrasToggle" aria-expanded="false">
+        <span class="opt-caret" aria-hidden="true">+</span><span>MORE OPTIONS</span>
+      </button>
+      <p class="hint summary hidden" id="extrasSummary"></p>
+
+      <div id="extrasPanel" class="hidden">
+      <div class="label mt">Playlist</div>
+      <div class="chips" id="plChips">
+        <button class="chip active" data-pl="0">This link only</button>
+        <button class="chip" data-pl="1">Whole playlist</button>
+      </div>
+      <div class="row range-row hidden" id="rangeRow">
+        <label class="range-label" for="plFrom">From</label>
+        <input class="input range-input" id="plFrom" inputmode="numeric" placeholder="1" />
+        <label class="range-label" for="plTo">to</label>
+        <input class="input range-input" id="plTo" inputmode="numeric" placeholder="end" />
+      </div>
+
+      <div class="label mt">Trim</div>
+      <div class="chips" id="trimChips">
+        <button class="chip" id="trimChip" data-trim="1">Cut a part</button>
+      </div>
+      <div class="row range-row hidden" id="trimRow">
+        <input class="input range-input" id="trimFrom" inputmode="decimal" placeholder="0.00" />
+        <span class="range-label">to</span>
+        <input class="input range-input" id="trimTo" inputmode="decimal" placeholder="1.30" />
+      </div>
+      <p class="hint hidden" id="trimRead">Type 0.10 for 0:10, or 90 for 1:30</p>
+      <button class="btn tiny ghost hidden" id="trimPick">Pick from video</button>
+
+      <div id="subsWrap">
+        <div class="label mt">Subtitles</div>
+        <div class="chips" id="subsChips">
+          <button class="chip active" data-sub="" id="subsOff">Off</button>
+          <button class="chip" data-sub="ar" id="subsAr">Arabic</button>
+        </div>
+        <p class="hint" id="subsHint">Saves a .srt file.</p>
+      </div>
+
+      <div id="sponsorWrap">
+        <div class="label mt">SponsorBlock</div>
+        <div class="chips" id="sponsorChips">
+          <button class="chip" id="sponsorChip">Cut sponsor parts</button>
+        </div>
+        <p class="hint">Cuts sponsor reads.</p>
+      </div>
+
+      <div class="label mt">File name</div>
+      <input class="input" id="nameTpl" placeholder="%(title)s.%(ext)s" autocomplete="off" />
+      <p class="hint" id="namePreview">Saved as: Rick Astley - Never Gonna Give You Up [dQw4w9WgXcQ].mp4</p>
+      </div>
+      </div>
+
+    <div class="adv-block" id="engineBlock" data-tab="app">
+      <div class="card-head">
+        <span>Engine</span>
+        <span class="latin" id="engVer">-</span>
+      </div>
+      <p class="hint" id="engState">The downloader that runs on this phone. Update it when a site stops working.</p>
+      <div class="bar hidden" id="engBar"><div class="bar-fill" id="engFill"></div></div>
+      <div class="row">
+        <button class="btn tiny" id="engUpdate">UPDATE ENGINE</button>
+      </div>
+    </div>
+
+    <div class="adv-block" id="aboutBlock" data-tab="app">
+      <div class="card-head">
+        <span>About</span>
+        <span class="latin" id="aboutCode">-</span>
+      </div>
+      <div class="about-rows">
+        <div class="about-row hidden" id="devRow">
+          <span class="about-k">Developer</span>
+          <span class="about-v" id="devName">-</span>
+          <span class="about-go latin hidden" id="devGo">&rsaquo;</span>
+        </div>
+        <div class="about-row">
+          <span class="about-k">App</span>
+          <span class="about-v" id="aboutApp">AK Grab</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="adv-block" id="logBlock" data-tab="app">
+      <button class="card-head as-button" id="logToggle">
+        <span>Engine log</span><span id="logArrow" class="latin">+</span>
+      </button>
+      <div class="row log-tools">
+        <label class="chip tiny-check"><input type="checkbox" id="diag" /> Verbose</label>
+        <button class="btn tiny ghost" id="copyLog">Copy log</button>
+
+      </div>
+      <pre class="log hidden" id="log"></pre>
+    </div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="libPanel">
+      <div class="card-head">
+        <span>Saved files <span class="latin lib-total" id="libTotal"></span></span>
+        <span class="head-tools">
+          <button class="btn tiny ghost" id="refreshFiles">Refresh</button>
+        </span>
+      </div>
+      <div class="files-bar">
+        <div class="chips sort-chips" id="sortChips">
+          <button class="chip active" data-sort="new">Newest</button>
+          <button class="chip" data-sort="name">Name</button>
+          <button class="chip" data-sort="size">Size</button>
+        </div>
+      </div>
+      <div class="lib-search hidden" id="libSearchWrap">
+        <input id="libSearch" class="input latin" type="text" inputmode="search" autocomplete="off" dir="auto"
+               spellcheck="false" placeholder="Search these files" aria-label="Search saved files">
+        <button class="clear-x hidden" id="libSearchClear" aria-label="Clear the search">
+          <svg viewBox="0 0 8 8" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/>
+            <rect x="3" y="3" width="2" height="2" fill="currentColor"/>
+            <rect x="5" y="5" width="1" height="1" fill="currentColor"/><rect x="6" y="6" width="1" height="1" fill="currentColor"/>
+            <rect x="6" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="2" width="1" height="1" fill="currentColor"/>
+            <rect x="1" y="6" width="1" height="1" fill="currentColor"/><rect x="2" y="5" width="1" height="1" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="files" id="files"></ul>
+      <div class="lib-nomatch hidden" id="libNoMatch">No file matches that</div>
+    </section>
+
+    <section class="card hidden" id="qualCard">
+      <div class="card-head">
+        <span id="qualTitle">Choose quality</span>
+        <button class="btn tiny ghost" id="qualClose">Close</button>
+      </div>
+      <img id="qualThumb" class="qual-thumb hidden" alt="" />
+      <p class="hint" id="qualHint">Reading the formats this link offers…</p>
+      <ul class="qual-list" id="qualList"></ul>
+      <div class="scroll-cue hidden" id="qualMore" aria-hidden="true">more below</div>
+    </section>
+
+    <section class="card hidden" id="progCard">
+      <div class="prog-head">
+        <span id="progTitle">Downloading</span>
+        <span class="latin" id="progPct">0%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="load-line">
+        <span class="load-sprite" aria-hidden="true">
+          <svg viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges">
+            <rect class="s1" x="3" y="0" width="2" height="4" fill="currentColor"/>
+            <rect class="s2" x="1" y="3" width="6" height="1" fill="currentColor"/>
+            <rect class="s3" x="2" y="4" width="4" height="1" fill="currentColor"/>
+            <rect class="s4" x="3" y="5" width="2" height="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="load-text" id="loadText">Working</span>
+      </div>
+      <div class="prog-jobs hidden" id="progJobs"></div>
+      <div class="prog-meta">
+        <span id="progEta" class="dim"></span>
+        <button class="btn tiny ghost" id="cancelBtn">Cancel</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="updateCard">
+      <div class="card-head">
+        <span>Update available</span>
+        <span class="latin" id="updateVer"></span>
+      </div>
+      <p class="hint" id="updateNote">A newer version is on GitHub. Install it whenever you like.</p>
+      <p class="hint" id="installNote">Android asks once to allow installs from this app. If you take the release page in a browser instead, Chrome warns that an APK may harm your device - that warning is on every APK it downloads, this one included.</p>
+      <div class="bar hidden" id="updateBar"><div class="bar-fill" id="updateFill"></div></div>
+      <div class="row">
+        <button class="btn primary" id="updateGo">Update</button>
+        <button class="btn tiny ghost" id="updatePage">Release page</button>
+        <button class="btn tiny ghost" id="updateLater">Later</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="queueCard">
+      <div class="card-head">
+        <span>Queue</span>
+              </div>
+      <ul class="qual-list" id="queueList"></ul>
+      <div class="scroll-cue hidden" id="queueMore" aria-hidden="true">more below</div>
+      <div class="row">
+        <button class="btn tiny ghost" id="queueStop">Stop all</button>
+        <button class="btn tiny hidden" id="queueRetryFailed">Retry failed</button>
+      </div>
+    </section>
+
+    <section class="card done hidden" id="doneCard">
+      <svg class="lap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="98" height="98" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+      <div class="ok-row"><span class="badge" id="doneBadge">DONE</span></div>
+      <div class="done-name-row"><div id="doneName" class="file-name done-name"></div><span class="ftype" id="doneType"></span></div>
+      <div id="doneSize" class="dim done-size"></div>
+      <div class="trim-badge hidden" id="doneTrim"></div>
+      <div class="trim-badge partial hidden" id="donePartial"></div>
+      <div class="row">
+        <button class="btn" id="openBtn">Open</button>
+        <button class="btn" id="shareBtn">Share</button>
+        <button class="btn ghost" id="doneLib" aria-label="Show this file in the library">Files</button>
+        <button class="btn ghost hidden" id="doneAgain" aria-label="Download this link again">Again</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="errCard">
+      <div class="err-row"><span class="badge red">!</span><span id="errMsg"></span></div>
+      <div class="row">
+        <button class="btn tiny ghost" id="errCopy">Copy log</button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="errRetry">Try again</button>
+        <button class="btn primary hidden" id="errSignIn">Sign in</button>
+      </div>
+    </section>
+
+
+
+    <div class="idle-field hidden behind-walkers" id="idleField" aria-hidden="true">
+      <canvas id="grabCanvas"></canvas>
+      <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+      <span class="star s4"></span><span class="star s5"></span>
+      <div class="idle-ground"></div>
+      <span class="walker w1"><svg viewBox="0 0 8 8" width="14" height="14" shape-rendering="crispEdges"><rect x="2" y="1" width="4" height="1"/><rect x="1" y="2" width="6" height="1"/><rect x="1" y="3" width="1" height="3"/><rect x="6" y="3" width="1" height="3"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="3" y="6" width="2" height="1"/></svg></span>
+      <span class="walker w2"><svg viewBox="0 0 8 8" width="12" height="12" shape-rendering="crispEdges"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="0" y="3" width="1" height="2"/><rect x="7" y="3" width="1" height="2"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/></svg></span>
+      <span class="walker w3"><svg viewBox="0 0 8 8" width="10" height="10" shape-rendering="crispEdges"><rect x="3" y="1" width="2" height="6"/><rect x="1" y="3" width="6" height="2"/></svg></span>
+    </div>
+
+  </main>
+
+
+  <div class="sheet hidden" id="cutSheet" role="dialog" aria-label="Pick the cut">
+    <div class="sheet-card">
+      <div class="card-head">
+        <span>PICK THE CUT</span>
+        <button class="btn tiny ghost" id="cutClose">Close</button>
+      </div>
+      <div class="cut-frame">
+        <video id="cutVideo" playsinline preload="none"></video>
+        <span class="cut-empty" id="cutEmpty">Loading the video…</span>
+      </div>
+      <input type="range" id="cutSeek" class="cut-seek" min="0" max="100" value="0" step="1" />
+      <div class="cut-meta">
+        <span id="cutTime">0:00</span>
+        <span id="cutTotal" class="dim">--:--</span>
+      </div>
+      <div class="row">
+        <button class="btn tiny" id="cutStart">START HERE</button>
+        <button class="btn tiny" id="cutEnd">END HERE</button>
+      </div>
+      <p class="hint" id="cutRead">Set the start and the end from where the video is.</p>
+      <button class="btn primary" id="cutDone">USE THIS CUT</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-block">
+      <button class="credit hidden" id="credit" type="button">
+        <img class="credit-mark" src="logo.svg" alt="" width="16" height="11" />
+        <span class="credit-by">MADE BY</span>
+        <span class="credit-name" id="creditName">Abdulrahman Khalil</span>
+        <svg class="credit-go" viewBox="0 0 7 7" width="7" height="7" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="5" y="0" width="2" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/></svg>
+      </button>
+      <span class="trust" aria-label="No ads, no trackers, no account">0 ADS · 0 TRACKERS · NO ACCOUNT</span>
+    </div>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
