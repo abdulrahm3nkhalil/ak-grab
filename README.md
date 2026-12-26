@@ -58,7 +58,7 @@ That split is deliberate: a new yt-dlp release can fix a broken site without a n
 
 ## Build from source
 
-The source code is in a separate repository: [abdulrahm3nkhalil/ak-grab-app](https://github.com/abdulrahm3nkhalil/ak-grab-app).
+The buildable tree is a separate repository: [abdulrahm3nkhalil/ak-grab-app](https://github.com/abdulrahm3nkhalil/ak-grab-app). It is the fork of YTDLnis that AK Grab's own code lives in now, and the releases after 3.x are cut from it. The 3.x APKs on the Releases page were built from the 3.x tree, whose source is on the [`source-3.0.71`](https://github.com/abdulrahm3nkhalil/ak-grab/tree/source-3.0.71) branch of this repository (see [Where the source is](#where-the-source-is)).
 
 | Tool | Version |
 | --- | --- |
@@ -75,7 +75,7 @@ cd ak-grab-app
 ./gradlew assembleGithubRelease
 ```
 
-The APKs land in `app/build/outputs/apk/github/release/`, one per ABI plus the universal APK. Three flavours exist: `github` (the default, what these releases are built from), `foss` and `izzy`; swap the task name for `assembleFossRelease` or `assembleIzzyRelease`.
+The APKs land in `app/build/outputs/apk/github/release/`, one per ABI plus the universal APK. Three flavours exist: `github` (the default), `foss` and `izzy`; swap the task name for `assembleFossRelease` or `assembleIzzyRelease`.
 
 The build reads `keystore.properties` for a release key (`signingConfig.storeFile`, `signingConfig.storePassword`, `signingConfig.keyAlias`, `signingConfig.keyPassword`). Without that file the release build is signed with the debug key, which is fine for testing on your own device but cannot install over a released build.
 
@@ -98,6 +98,16 @@ If you redistribute the app or a modified version, GPL-3.0 requires you to keep 
 
 ### Where the source is
 
-The app's source is published at <https://github.com/abdulrahm3nkhalil/ak-grab-app> under GPL-3.0, with its own `LICENSE` and `NOTICE`. That tree is the 4.0 codebase, and future releases build from it. The APKs released here up to `v3.0.71` were built from an earlier 3.x codebase, which is not in either repository yet.
+Everything the app ships, and everything it fetches while running, has its source published.
 
-For the parts that are fetched rather than shipped, the source is at the projects themselves: [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [yt-dlp/ejs](https://github.com/yt-dlp/ejs). The Python, ffmpeg and QuickJS builds inside the APK are produced by youtubedl-android's build scripts (`BUILD_PYTHON.md` and `BUILD_FFMPEG.md` in that repository).
+**AK Grab 3.x, the APKs on this page.** Every release here up to `v3.0.71` was built from the 3.x codebase. Its source is published in this repository on the branch [`source-3.0.71`](https://github.com/abdulrahm3nkhalil/ak-grab/tree/source-3.0.71), tagged `source-3.0.71`, and the [v3.0.71 release notes](https://github.com/abdulrahm3nkhalil/ak-grab/releases/tag/v3.0.71) link to it. The original project directory was lost, so that tree was recovered from the published APK (`SHA-256 be7a8ce7d45459dc7a488fac49465566ffeeb672e490c9e9717f1b5a9f52140c`); `RECOVERY.md` there records how it was recovered and what could not be recovered cleanly. It is decompiled reference source: it reads, it does not build.
+
+**AK Grab's own code now.** Development continues in the fork of YTDLnis at [ak-grab-app](https://github.com/abdulrahm3nkhalil/ak-grab-app), under GPL-3.0 with its own `LICENSE` and `NOTICE`, and the releases after 3.x are cut from it.
+
+**What the APK embeds** comes from upstream projects that publish their own source:
+
+- The youtubedl-android classes (`com.yausername.youtubedl_android`): [yausername/youtubedl-android](https://github.com/yausername/youtubedl-android).
+- The Python 3.12, ffmpeg 7.1.1 and QuickJS payloads (`libpython.zip.so`, `libffmpeg.zip.so`, `libqjs.so`) are the packaged builds published from [JunkFood02/youtubedl-android](https://github.com/JunkFood02/youtubedl-android). That repository holds their source and the build recipes (`BUILD_PYTHON.md`, `BUILD_FFMPEG.md`), and ffmpeg's own source is at [ffmpeg.org](https://ffmpeg.org/download.html).
+- `assets/po_token.html` is YTDLnis's file, unchanged: [deniscerri/ytdlnis](https://github.com/deniscerri/ytdlnis).
+
+**What is fetched at runtime is not GPL.** yt-dlp and yt-dlp/ejs are released under the Unlicense, and the app downloads them from yt-dlp's own GitHub releases. Their source is [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [yt-dlp/ejs](https://github.com/yt-dlp/ejs). No GPL component is downloaded at runtime. The GPL components are the ones inside the APK, listed above and in [NOTICE](NOTICE).

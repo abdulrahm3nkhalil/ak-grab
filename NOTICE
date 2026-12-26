@@ -61,8 +61,19 @@ modified, the modification is noted in the source tree of that component.
 -------------------------------------------------------------------------------
 Corresponding source
 
-The app's own source is published at
-https://github.com/abdulrahm3nkhalil/ak-grab-app under GPL-3.0.
+The source of the 3.x APKs released in this repository, up to and including
+v3.0.71, is published on the source-3.0.71 branch and tag of this repository:
+https://github.com/abdulrahm3nkhalil/ak-grab/tree/source-3.0.71
+That tree was recovered from the published APK, and RECOVERY.md there records
+how it was recovered and what could not be recovered cleanly.
+
+AK Grab's own code now lives at
+https://github.com/abdulrahm3nkhalil/ak-grab-app under GPL-3.0, and the releases
+after 3.x are cut from it.
+
+Nothing GPL-licensed is downloaded at runtime: yt-dlp and yt-dlp/ejs are
+Unlicense. The GPL components are the ones embedded in the APK, items 1, 2 and 6
+above, and their source is at the projects named there.
 
 If you redistribute this app, GPL-3.0 applies to the whole work: pass on these
 terms, mark your changes, and make the corresponding source available.
