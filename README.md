@@ -37,8 +37,9 @@ Captured on a 1080x1920 phone at 420 dpi, on the build in the latest release.
 
 ## Install
 
-1. Open [Releases](https://github.com/abdulrahm3nkhalil/ak-grab/releases/latest) and download
-   `AK-Grab-4.0.1-universal.apk`.
+1. Open [Releases](https://github.com/abdulrahm3nkhalil/ak-grab/releases/latest) and download the
+   `AK-Grab-<version>-universal.apk` asset of the newest release. Each release notes the file's
+   SHA-256.
 2. Android asks for permission to install from this source the first time. Allow it, then install.
 3. Open AK Grab and paste a link.
 
@@ -47,11 +48,21 @@ APK contains both.
 
 ### Updating from 3.0.71
 
-**Uninstall 3.0.71 first, then install 4.0.1.** The signing key changed with 4.0, and Android refuses
+**Uninstall 3.0.71 first, then install the latest release.** The signing key changed with 4.0, and Android refuses
 to install an update whose signature differs from the installed app's. Uninstalling 3.0.71 removes the
 app's settings and its list of downloads; the files it downloaded stay on the phone.
 
 From 4.0.1 onward, updates install over each other and keep your settings.
+
+## Source
+
+Releases are published here, on this repository's [Releases](https://github.com/abdulrahm3nkhalil/ak-grab/releases) page.
+
+Every 4.x APK here is built from [abdulrahm3nkhalil/ak-grab-app](https://github.com/abdulrahm3nkhalil/ak-grab-app), the fork of YTDLnis that AK Grab's code lives in. The branch there that carries what ships is [`identity`](https://github.com/abdulrahm3nkhalil/ak-grab-app/tree/identity). The source for a released APK is that branch at the commit the release was built from.
+
+That repository's default branch is **not** the source of these APKs: it is the upstream YTDLnis tree kept as the fork's base, and it still carries upstream's name and package id. Read the `identity` branch, not the default one.
+
+The 3.x APKs, up to `v3.0.71`, were built from the 3.x tree. Its source is in this repository on the [`source-3.0.71`](https://github.com/abdulrahm3nkhalil/ak-grab/tree/source-3.0.71) branch, tag `source-3.0.71`. It is decompiled reference source: it reads, it does not build.
 
 ### Signing
 
