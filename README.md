@@ -15,10 +15,6 @@ Free software under the [GNU GPL-3.0](LICENSE).
 
 ![AK Grab: the home screen, the formats a link offers, and More options](media/screenshots-strip.png)
 
-| More options, per download | The download notification |
-| --- | --- |
-| ![More options](media/more-options.png) | ![Download notification](media/notification.png) |
-
 Captured on a 1080x1920 phone at 420 dpi, on the build in the latest release.
 
 ## What it does
